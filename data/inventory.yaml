@@ -1,0 +1,72 @@
+devices:
+- city: Bogota
+  host: localhost
+  id: dev-001
+  name: Router Principal - Bogota
+  owner_client: cliente1
+  port: 18001
+  services:
+  - svc-001
+  type: router
+  uplink_id: null
+- city: Bogota
+  host: localhost
+  id: dev-002
+  name: Switch Planta Baja - Bogota
+  owner_client: cliente1
+  port: 18001
+  services:
+  - svc-002
+  type: switch
+  uplink_id: dev-001
+- city: Tunja
+  host: localhost
+  id: dev-003
+  name: Router Sucursal - Tunja
+  owner_client: cliente2
+  port: 18001
+  services:
+  - svc-003
+  type: router
+  uplink_id: dev-001
+- city: Medellin
+  host: localhost
+  id: dev-004
+  name: Enlace Fibra - Medellin
+  owner_client: cliente2
+  port: 18001
+  services:
+  - svc-004
+  type: link
+  uplink_id: dev-002
+- city: Bogota
+  host: localhost
+  id: dev-005
+  name: Servidor Datacenter - Bogota
+  owner_client: cliente1
+  port: 18001
+  services:
+  - svc-005
+  type: server
+  uplink_id: dev-001
+links:
+- distance_km: 2.5
+  from: dev-001
+  to: dev-002
+  type: fiber
+- distance_km: 45.0
+  from: dev-001
+  to: dev-003
+  type: fiber
+- distance_km: 120.0
+  from: dev-002
+  to: dev-004
+  type: fiber
+- distance_km: 85.0
+  from: dev-003
+  to: dev-004
+  type: fiber
+- distance_km: 0.5
+  from: dev-001
+  to: dev-005
+  type: fiber

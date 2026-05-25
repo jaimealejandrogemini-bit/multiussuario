@@ -1,0 +1,44 @@
+# Base de datos ZODB
+data/Data.fs
+data/Data.fs.index
+data/Data.fs.tmp
+data/Data.fs.lock
+
+# Backups generados
+backups/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Variables de entorno
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Exports generados por scripts/export_state.py
+telco_ops_export_*.zip

@@ -1,0 +1,66 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: telco_ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  ollama-setup:
+    image: curlimages/curl:latest
+    container_name: telco_ollama_setup
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: >
+      sh -c "
+        echo 'Descargando modelo qwen2.5:0.5b...' &&
+        curl -sf http://ollama:11434/api/pull -d '{\"name\":\"qwen2.5:0.5b\"}' &&
+        echo 'Modelo listo.'
+      "
+    restart: "no"
+
+  app:
+    build: .
+    container_name: telco_app
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-setup:
+        condition: service_completed_successfully
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./backups:/app/backups
+      - ./inventory.yaml:/app/inventory.yaml:ro
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_MODEL=qwen2.5:0.5b
+      - ZODB_PATH=/app/data/Data.fs
+      - BACKUP_DIR=/app/backups
+      - INVENTORY_PATH=/app/inventory.yaml
+      - CHECK_INTERVAL_SECONDS=10
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    healthcheck:
+      # Valida que los modulos criticos importen sin error en runtime.
+      # No expone HTTP (es una app GUI), asi que se prueba el grafo de imports.
+      test: ["CMD", "/app/scripts/entrypoint.sh", "healthcheck"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 30s
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+volumes:
+  ollama_data:

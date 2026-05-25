@@ -1,0 +1,49 @@
+# Control de versiones
+.git/
+.gitignore
+
+# Base de datos ZODB (se monta como volumen)
+data/
+
+# Backups (se montan como volumen)
+backups/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Tests y cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+tests/
+
+# Logs
+*.log
+
+# Variables de entorno (nunca copiar al contenedor)
+.env
+
+# Claude / agentes
+.claude/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentación (no necesaria en la imagen)
+*.md

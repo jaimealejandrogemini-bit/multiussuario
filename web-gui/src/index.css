@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0d1117;
+  color: #e6edf3;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.noc-panel {
+  @apply bg-noc-panel border border-noc-border rounded-lg shadow-xl;
+}
+
+.status-dot {
+  @apply w-3 h-3 rounded-full inline-block mr-2;
+}
+
+.status-up { @apply bg-noc-up shadow-[0_0_8px_rgba(0,204,102,0.5)]; }
+.status-warning { @apply bg-noc-warning shadow-[0_0_8px_rgba(255,170,0,0.5)]; }
+.status-down { @apply bg-noc-down shadow-[0_0_8px_rgba(255,68,68,0.5)]; }
